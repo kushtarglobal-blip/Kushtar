@@ -1,0 +1,127 @@
+{
+  "_comment": "Мультфильм «Утро для облака»: диалог Пушинки и Дедушки Облака. Позиции персонажей — доли кадра (x, y центра).",
+  "output": "pushinka.mp4",
+  "crossfade": 1.0,
+  "gap": 0.45,
+  "music": {
+    "file": "audio/music.mp3",
+    "volume": 0.3,
+    "duck": 0.4
+  },
+  "scenes": [
+    {
+      "title": "Пробуждение над облаками",
+      "background": "frames/scene01.png",
+      "motion": "zoom_in",
+      "lead": 2.5,
+      "tail": 1.5,
+      "chars": {
+        "pushinka": [
+          0.4,
+          0.52
+        ],
+        "dedushka": [
+          0.73,
+          0.34
+        ]
+      },
+      "sleep_until": {
+        "pushinka": -1
+      },
+      "lines": [
+        {
+          "who": "pushinka",
+          "voice": "voices/01_pushinka.mp3",
+          "text": "Ой… уже утро? Солнышко щекочет мне бочок!"
+        },
+        {
+          "who": "dedushka",
+          "voice": "voices/02_dedushka.mp3",
+          "text": "Доброе утро, Пушинка! Просыпайся, сегодня у тебя важный день."
+        },
+        {
+          "who": "pushinka",
+          "voice": "voices/03_pushinka.mp3",
+          "text": "Важный? А какой, дедушка?"
+        }
+      ]
+    },
+    {
+      "title": "Танец капель",
+      "background": "frames/scene02.png",
+      "motion": "pan_left",
+      "lead": 1.5,
+      "tail": 3.5,
+      "drops": true,
+      "look_down": 0.4,
+      "chars": {
+        "pushinka": [
+          0.68,
+          0.24
+        ],
+        "dedushka": [
+          0.27,
+          0.28
+        ]
+      },
+      "lines": [
+        {
+          "who": "dedushka",
+          "voice": "voices/04_dedushka.mp3",
+          "text": "Сегодня ты впервые отпустишь свои капельки на землю."
+        },
+        {
+          "who": "pushinka",
+          "voice": "voices/05_pushinka.mp3",
+          "text": "Ой… А им не будет страшно лететь так далеко?"
+        },
+        {
+          "who": "dedushka",
+          "voice": "voices/06_dedushka.mp3",
+          "text": "Нисколько. Каждая капля — это маленькое путешествие. Смотри, как они танцуют!"
+        },
+        {
+          "who": "pushinka",
+          "voice": "voices/07_pushinka.mp3",
+          "text": "Ух ты! Летите, капельки! Привет, земля!",
+          "burst": true
+        }
+      ]
+    },
+    {
+      "title": "Встреча с новым днём",
+      "background": "frames/scene03.png",
+      "motion": "zoom_out",
+      "lead": 1.5,
+      "tail": 4.0,
+      "look_down": 0.8,
+      "chars": {
+        "pushinka": [
+          0.27,
+          0.25
+        ],
+        "dedushka": [
+          0.71,
+          0.24
+        ]
+      },
+      "lines": [
+        {
+          "who": "pushinka",
+          "voice": "voices/08_pushinka.mp3",
+          "text": "Дедушка, смотри! Цветы раскрываются, река блестит… Это всё мы сделали?"
+        },
+        {
+          "who": "dedushka",
+          "voice": "voices/09_dedushka.mp3",
+          "text": "Мы, и солнышко, и ты, Пушинка. Вот так и начинается новый день."
+        },
+        {
+          "who": "pushinka",
+          "voice": "voices/10_pushinka.mp3",
+          "text": "Тогда пусть каждое утро будет таким же светлым!"
+        }
+      ]
+    }
+  ]
+}
