@@ -47,7 +47,7 @@
       "transition_duration": 1.5,
       "text": "Каждая капля — это маленькая жизнь, рожденная в тишине вышины. Она начинает свой долгий и прекрасный путь навстречу пробуждающейся земле.",
       "voice": "audio/voice02.mp3",
-      "voice_offset": 1.0
+      "voice_offset": 3.0
     },
     {
       "id": 3,
@@ -63,8 +63,13 @@
       "transition_out_duration": 3.0,
       "text": "Новый день приносит вдохновение и легкость. Пусть это утро станет началом чего-то удивительного и светлого.",
       "voice": "audio/voice03.mp3",
-      "voice_offset": 1.0
+      "voice_offset": 3.0
     }
   ],
-  "subtitle_split": true
+  "subtitle_split": true,
+  "voice": {
+    "generator": "ElevenLabs eleven_v4",
+    "voice_name": "Renie - Warm & Expressive Narrator",
+    "voice_id": "zjHs7kT0lVQxsrxfoUpu"
+  }
 }

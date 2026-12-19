@@ -242,13 +242,8 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
         layers.append(clip.with_start(start))
         print(f"  [{sc.get('id')}] {start:6.2f} → {end:6.2f}  {sc.get('file')}  ({sc.get('motion', 'none')}, {tr})")
 
-        if sc.get("text"):
-            text = sc["text"].strip().strip("«»\"").strip()
-            chunks = (split_subtitles(text, start, end) if sc.get("subtitle_split", plan.get("subtitle_split", True))
-                      else [(text, start, end - start)])
-            for chunk, c_start, c_dur in chunks:
-                layers.append(make_subtitle(chunk, c_start, c_dur, size, plan))
-
+        # Озвучка: если есть, субтитры синхронизируются по её реальной длине.
+        sub_from, sub_to = start, end
         if sc.get("voice"):
             vpath = base / sc["voice"]
             if vpath.exists():
@@ -259,8 +254,18 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
                     voice = voice.subclipped(0, max(end + tail - v_start, 0.1))
                 sounds.append(voice.with_effects([afx.MultiplyVolume(float(sc.get("voice_volume", 1.0)))])
                                    .with_start(v_start))
+                # текст появляется чуть раньше голоса и держится ~1.5 с после
+                sub_from = max(start, v_start - 0.3)
+                sub_to = min(end, v_start + voice.duration + 1.5)
             else:
                 warn(f"сцена {sc.get('id')}: нет файла озвучки {vpath}, пропускаю")
+
+        if sc.get("text"):
+            text = sc["text"].strip().strip("«»\"").strip()
+            chunks = (split_subtitles(text, sub_from, sub_to) if sc.get("subtitle_split", plan.get("subtitle_split", True))
+                      else [(text, sub_from, sub_to - sub_from)])
+            for chunk, c_start, c_dur in chunks:
+                layers.append(make_subtitle(chunk, c_start, c_dur, size, plan))
 
     music_cfg = plan.get("music") or {}
     if music_cfg.get("file"):
