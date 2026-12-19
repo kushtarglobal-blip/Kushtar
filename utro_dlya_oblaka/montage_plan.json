@@ -16,9 +16,12 @@
   "default_transition": 1.0,
   "music": {
     "file": "audio/music.mp3",
-    "volume": 0.3,
+    "volume": 0.35,
     "fade_in": 2.0,
-    "fade_out": 4.0
+    "fade_out": 3.0,
+    "duck": 0.45,
+    "duck_ramp": 0.6,
+    "_note": "ElevenLabs eleven_music_v2_5, 80 c. duck — во сколько раз тише музыка под голосом (0.45 ≈ −7 дБ)."
   },
   "scenes": [
     {

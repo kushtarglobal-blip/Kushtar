@@ -193,6 +193,26 @@ def make_subtitle(text: str, start: float, duration: float, size, plan: dict) ->
                .with_effects([vfx.CrossFadeIn(fade), vfx.CrossFadeOut(fade)]))
 
 
+def duck_under_voice(music, windows, level: float, ramp: float):
+    """Приглушает музыку до level (0..1) там, где звучит голос, с плавными спадами."""
+    def gain(t):
+        t = np.asarray(t, dtype=float)
+        g = np.ones_like(t)
+        for a, b in windows:
+            # 1 вне окна, level внутри, линейные переходы длиной ramp по краям
+            down = np.clip((t - (a - ramp)) / ramp, 0, 1)
+            up = np.clip(((b + ramp) - t) / ramp, 0, 1)
+            g = np.minimum(g, 1 - (1 - level) * np.minimum(down, up))
+        return g
+
+    def apply(get_frame, t):
+        frame = get_frame(t)
+        g = gain(t)
+        return frame * (g[:, None] if np.ndim(g) and np.ndim(frame) == 2 else g)
+
+    return music.transform(apply, keep_duration=True)
+
+
 # ---------------------------------------------------------------- сборка
 
 def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) -> Path:
@@ -208,6 +228,7 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
     total = parse_time(scenes[-1]["end"])
 
     layers, sounds = [], []
+    voice_windows: list[tuple[float, float]] = []  # когда звучит голос — для приглушения музыки
     print(f"Сцен: {len(scenes)}, длительность {total:.2f} c, {size[0]}x{size[1]} @ {fps} fps")
 
     for i, sc in enumerate(scenes):
@@ -252,6 +273,7 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
                 if v_start + voice.duration > end + tail:
                     warn(f"озвучка сцены {sc.get('id')} ({voice.duration:.1f} c) длиннее сцены — обрежется")
                     voice = voice.subclipped(0, max(end + tail - v_start, 0.1))
+                voice_windows.append((v_start, v_start + voice.duration))
                 sounds.append(voice.with_effects([afx.MultiplyVolume(float(sc.get("voice_volume", 1.0)))])
                                    .with_start(v_start))
                 # текст появляется чуть раньше голоса и держится ~1.5 с после
@@ -279,6 +301,10 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
                 afx.AudioFadeIn(float(music_cfg.get("fade_in", 1.5))),
                 afx.AudioFadeOut(float(music_cfg.get("fade_out", 2.5))),
             ])
+            duck = float(music_cfg.get("duck", 0.45))
+            if voice_windows and duck < 1:
+                music = duck_under_voice(music, voice_windows, duck,
+                                         float(music_cfg.get("duck_ramp", 0.6)))
             sounds.insert(0, music)
         else:
             warn(f"нет файла музыки {mpath}, собираю без неё")
