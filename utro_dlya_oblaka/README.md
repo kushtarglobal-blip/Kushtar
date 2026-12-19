@@ -8,5 +8,5 @@
 Поля сцены: `file`, `start`, `end` (секунды или `мм:сс`), `motion`
 (`zoom_in`, `zoom_out`, `pan_left`, `pan_right`, `pan_up`, `pan_down`, `none`),
 `transition` (`crossfade`, `fade_from_black`, `cut`), `transition_out` (`fade_to_black`),
-`text` (субтитр), `voice`, `voice_offset`, `voice_volume`.
+`text` (закадровый текст — на экране делится на предложения; `subtitle_split: false` отключает), `voice`, `voice_offset`, `voice_volume`.
 Флаг `--placeholders` подставляет цветные карточки вместо отсутствующих кадров.

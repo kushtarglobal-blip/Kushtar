@@ -1,5 +1,5 @@
 {
-  "_comment": "Монтажный план мультфильма «Утро для облака», 6 сцен. Тайминги примерные: поправьте start/end под свою озвучку. Время — секунды или 'мм:сс'.",
+  "_comment": "Монтажный план «Утро для облака» по рабочему документу (scenario.md): 3 сцены, 01:20. Время — секунды или 'мм:сс'.",
   "output": "utro_dlya_oblaka.mp4",
   "resolution": [
     1920,
@@ -12,79 +12,59 @@
     0
   ],
   "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-  "subtitle_size": 56,
-  "default_transition": 0.6,
+  "subtitle_size": 48,
+  "default_transition": 1.0,
   "music": {
     "file": "audio/music.mp3",
-    "volume": 0.35,
-    "fade_in": 1.5,
-    "fade_out": 2.5
+    "volume": 0.3,
+    "fade_in": 2.0,
+    "fade_out": 4.0
   },
   "scenes": [
     {
       "id": 1,
+      "title": "Пробуждение над облаками",
+      "shot": "Панорама рассвета над облачным морем",
       "file": "frames/scene01.png",
       "start": "00:00",
-      "end": "00:10",
-      "motion": "zoom_out",
+      "end": "00:15",
+      "motion": "zoom_in",
       "transition": "fade_from_black",
-      "text": "Утренний свет. Маленькое облачко просыпается и расправляет пушистые края.",
+      "transition_duration": 2.0,
+      "text": "Когда ночь уступает место рассвету, мир над облаками замирает в ожидании чуда. Первый лучик солнца касается самого сердца небесного океана...",
       "voice": "audio/voice01.mp3",
-      "transition_duration": 1.5
+      "voice_offset": 1.5
     },
     {
       "id": 2,
+      "title": "Танец капель",
+      "shot": "Макросъемка формирования и падения капель росы",
       "file": "frames/scene02.png",
-      "start": "00:10",
-      "end": "00:20",
-      "motion": "pan_right",
+      "start": "00:15",
+      "end": "00:45",
+      "motion": "pan_left",
       "transition": "crossfade",
-      "text": "Робко, шаг за шагом, оно отправляется в полёт и смотрит на птиц.",
-      "voice": "audio/voice02.mp3"
+      "transition_duration": 1.5,
+      "text": "Каждая капля — это маленькая жизнь, рожденная в тишине вышины. Она начинает свой долгий и прекрасный путь навстречу пробуждающейся земле.",
+      "voice": "audio/voice02.mp3",
+      "voice_offset": 1.0
     },
     {
       "id": 3,
+      "title": "Встреча с новым днем",
+      "shot": "Общий план пробуждающейся земли сквозь облака",
       "file": "frames/scene03.png",
-      "start": "00:20",
-      "end": "00:31",
-      "motion": "zoom_in",
-      "transition": "crossfade",
-      "text": "В заоблачной деревне облачка играют в прятки и догонялки.",
-      "voice": "audio/voice03.mp3"
-    },
-    {
-      "id": 4,
-      "file": "frames/scene04.png",
-      "start": "00:31",
-      "end": "00:41",
-      "motion": "pan_left",
-      "transition": "crossfade",
-      "text": "А вот грустная серая тучка: у неё никак не получается дождик.",
-      "voice": "audio/voice04.mp3",
-      "transition_duration": 1.2
-    },
-    {
-      "id": 5,
-      "file": "frames/scene05.png",
-      "start": "00:41",
-      "end": "00:51",
+      "start": "00:45",
+      "end": "01:20",
       "motion": "zoom_out",
       "transition": "crossfade",
-      "text": "Вместе они создают яркую радугу, и в небо возвращается радость!",
-      "voice": "audio/voice05.mp3",
-      "transition_duration": 1.0
-    },
-    {
-      "id": 6,
-      "file": "frames/scene06.png",
-      "start": "00:51",
-      "end": "01:02",
-      "motion": "zoom_in",
-      "transition": "crossfade",
-      "text": "Праздник! Жители неба рисуют новые фигуры среди облаков.",
-      "voice": "audio/voice06.mp3",
+      "transition_duration": 1.5,
       "transition_out": "fade_to_black",
-      "transition_out_duration": 2.0
+      "transition_out_duration": 3.0,
+      "text": "Новый день приносит вдохновение и легкость. Пусть это утро станет началом чего-то удивительного и светлого.",
+      "voice": "audio/voice03.mp3",
+      "voice_offset": 1.0
     }
-  ]
+  ],
+  "subtitle_split": true
 }

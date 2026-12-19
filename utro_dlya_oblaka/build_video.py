@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -154,6 +155,22 @@ def make_scene_clip(scene: dict, duration: float, size, base: Path, placeholders
     raise ValueError(f"Неизвестный формат кадра: {path}")
 
 
+def split_subtitles(text: str, start: float, end: float, lead: float = 0.3) -> list[tuple[str, float, float]]:
+    """Делит длинный закадровый текст на предложения и раскладывает их по сцене
+    пропорционально длине каждого предложения."""
+    parts = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", text.strip()) if p.strip()]
+    if len(parts) <= 1:
+        return [(text.strip(), start, end - start)]
+    t0, t1 = start + lead, end - lead
+    total_chars = sum(len(p) for p in parts)
+    out, t = [], t0
+    for p in parts:
+        d = (t1 - t0) * len(p) / total_chars
+        out.append((p, t, d))
+        t += d
+    return out
+
+
 def make_subtitle(text: str, start: float, duration: float, size, plan: dict) -> TextClip:
     W, H = size
     font_size = int(plan.get("subtitle_size", 56) * H / 1080)
@@ -226,8 +243,11 @@ def build(plan_path: Path, out: Path | None, preview: bool, placeholders: bool) 
         print(f"  [{sc.get('id')}] {start:6.2f} → {end:6.2f}  {sc.get('file')}  ({sc.get('motion', 'none')}, {tr})")
 
         if sc.get("text"):
-            layers_text = make_subtitle(sc["text"], start, end - start, size, plan)
-            layers.append(layers_text)
+            text = sc["text"].strip().strip("«»\"").strip()
+            chunks = (split_subtitles(text, start, end) if sc.get("subtitle_split", plan.get("subtitle_split", True))
+                      else [(text, start, end - start)])
+            for chunk, c_start, c_dur in chunks:
+                layers.append(make_subtitle(chunk, c_start, c_dur, size, plan))
 
         if sc.get("voice"):
             vpath = base / sc["voice"]
