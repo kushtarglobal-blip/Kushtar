@@ -1,0 +1,71 @@
+{
+  "_comment": "Монтажный план мультфильма «Утро для облака». Замените сцены своими кадрами и таймингами. start/end можно писать как секунды (12.5) или как таймкод ('00:12.5', '01:05').",
+  "output": "utro_dlya_oblaka.mp4",
+  "resolution": [1920, 1080],
+  "fps": 30,
+  "background_color": [0, 0, 0],
+  "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+  "subtitle_size": 56,
+  "default_transition": 0.6,
+
+  "music": {
+    "file": "audio/music.mp3",
+    "volume": 0.35,
+    "fade_in": 1.5,
+    "fade_out": 2.5
+  },
+
+  "scenes": [
+    {
+      "id": 1,
+      "file": "frames/scene01.png",
+      "start": "00:00",
+      "end": "00:05",
+      "motion": "zoom_in",
+      "transition": "fade_from_black",
+      "text": "Утро для облака",
+      "voice": "audio/voice01.mp3"
+    },
+    {
+      "id": 2,
+      "file": "frames/scene02.png",
+      "start": "00:05",
+      "end": "00:10",
+      "motion": "pan_right",
+      "transition": "crossfade",
+      "text": "Маленькое облако ещё спит над горами…",
+      "voice": "audio/voice02.mp3"
+    },
+    {
+      "id": 3,
+      "file": "frames/scene03.png",
+      "start": "00:10",
+      "end": "00:15",
+      "motion": "zoom_out",
+      "transition": "crossfade",
+      "text": "Солнышко тихонько будит его лучиком.",
+      "voice": "audio/voice03.mp3"
+    },
+    {
+      "id": 4,
+      "file": "frames/scene04.png",
+      "start": "00:15",
+      "end": "00:21",
+      "motion": "pan_left",
+      "transition": "crossfade",
+      "text": "«Доброе утро!» — улыбается облако.",
+      "voice": "audio/voice04.mp3"
+    },
+    {
+      "id": 5,
+      "file": "frames/scene05.png",
+      "start": "00:21",
+      "end": "00:26",
+      "motion": "zoom_in",
+      "transition": "crossfade",
+      "transition_out": "fade_to_black",
+      "text": "Конец",
+      "voice": null
+    }
+  ]
+}
