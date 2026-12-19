@@ -1,71 +1,90 @@
 {
-  "_comment": "Монтажный план мультфильма «Утро для облака». Замените сцены своими кадрами и таймингами. start/end можно писать как секунды (12.5) или как таймкод ('00:12.5', '01:05').",
+  "_comment": "Монтажный план мультфильма «Утро для облака», 6 сцен. Тайминги примерные: поправьте start/end под свою озвучку. Время — секунды или 'мм:сс'.",
   "output": "utro_dlya_oblaka.mp4",
-  "resolution": [1920, 1080],
+  "resolution": [
+    1920,
+    1080
+  ],
   "fps": 30,
-  "background_color": [0, 0, 0],
+  "background_color": [
+    0,
+    0,
+    0
+  ],
   "font": "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
   "subtitle_size": 56,
   "default_transition": 0.6,
-
   "music": {
     "file": "audio/music.mp3",
     "volume": 0.35,
     "fade_in": 1.5,
     "fade_out": 2.5
   },
-
   "scenes": [
     {
       "id": 1,
       "file": "frames/scene01.png",
       "start": "00:00",
-      "end": "00:05",
-      "motion": "zoom_in",
+      "end": "00:10",
+      "motion": "zoom_out",
       "transition": "fade_from_black",
-      "text": "Утро для облака",
-      "voice": "audio/voice01.mp3"
+      "text": "Утренний свет. Маленькое облачко просыпается и расправляет пушистые края.",
+      "voice": "audio/voice01.mp3",
+      "transition_duration": 1.5
     },
     {
       "id": 2,
       "file": "frames/scene02.png",
-      "start": "00:05",
-      "end": "00:10",
+      "start": "00:10",
+      "end": "00:20",
       "motion": "pan_right",
       "transition": "crossfade",
-      "text": "Маленькое облако ещё спит над горами…",
+      "text": "Робко, шаг за шагом, оно отправляется в полёт и смотрит на птиц.",
       "voice": "audio/voice02.mp3"
     },
     {
       "id": 3,
       "file": "frames/scene03.png",
-      "start": "00:10",
-      "end": "00:15",
-      "motion": "zoom_out",
+      "start": "00:20",
+      "end": "00:31",
+      "motion": "zoom_in",
       "transition": "crossfade",
-      "text": "Солнышко тихонько будит его лучиком.",
+      "text": "В заоблачной деревне облачка играют в прятки и догонялки.",
       "voice": "audio/voice03.mp3"
     },
     {
       "id": 4,
       "file": "frames/scene04.png",
-      "start": "00:15",
-      "end": "00:21",
+      "start": "00:31",
+      "end": "00:41",
       "motion": "pan_left",
       "transition": "crossfade",
-      "text": "«Доброе утро!» — улыбается облако.",
-      "voice": "audio/voice04.mp3"
+      "text": "А вот грустная серая тучка: у неё никак не получается дождик.",
+      "voice": "audio/voice04.mp3",
+      "transition_duration": 1.2
     },
     {
       "id": 5,
       "file": "frames/scene05.png",
-      "start": "00:21",
-      "end": "00:26",
+      "start": "00:41",
+      "end": "00:51",
+      "motion": "zoom_out",
+      "transition": "crossfade",
+      "text": "Вместе они создают яркую радугу, и в небо возвращается радость!",
+      "voice": "audio/voice05.mp3",
+      "transition_duration": 1.0
+    },
+    {
+      "id": 6,
+      "file": "frames/scene06.png",
+      "start": "00:51",
+      "end": "01:02",
       "motion": "zoom_in",
       "transition": "crossfade",
+      "text": "Праздник! Жители неба рисуют новые фигуры среди облаков.",
+      "voice": "audio/voice06.mp3",
       "transition_out": "fade_to_black",
-      "text": "Конец",
-      "voice": null
+      "transition_out_duration": 2.0
     }
   ]
 }
